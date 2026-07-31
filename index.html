@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe Estratégico de Redes Sociales — Centro Harmony</title>
+<style>
+:root{
+  --bg:#f4f0ea;
+  --paper:#fffdf9;
+  --ink:#221d21;
+  --muted:#756c71;
+  --wine:#6b304e;
+  --wine-2:#8d506b;
+  --rose:#d8bcc8;
+  --blush:#efe2e7;
+  --gold:#b69b68;
+  --line:#e6ddd8;
+  --green:#557463;
+  --shadow:0 22px 55px rgba(60,42,50,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(141,80,107,.10), transparent 28%),
+    linear-gradient(180deg,#f5f1ec,#f8f5f1 45%,#f3efea);
+  color:var(--ink);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  line-height:1.65;
+}
+.page{width:min(1220px,calc(100% - 32px));margin:26px auto 56px}
+.cover{
+  min-height:720px;
+  position:relative;
+  overflow:hidden;
+  border-radius:34px;
+  padding:56px;
+  color:#fff;
+  background:
+    linear-gradient(115deg,rgba(28,19,24,.98),rgba(74,34,52,.93) 55%,rgba(109,48,78,.88)),
+    #4a2739;
+  box-shadow:0 30px 80px rgba(59,31,47,.23);
+}
+.cover:before,.cover:after{
+  content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.11)
+}
+.cover:before{width:520px;height:520px;right:-160px;top:-190px}
+.cover:after{width:310px;height:310px;right:15px;top:70px}
+.brandline{
+  display:flex;justify-content:space-between;gap:20px;align-items:center;
+  position:relative;z-index:2;
+  text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#eadde3
+}
+.covercopy{position:relative;z-index:2;max-width:830px;margin-top:118px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#dcc0cb;font-weight:700}
+.cover h1{
+  margin:14px 0 20px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(52px,7vw,92px);
+  line-height:.96;font-weight:500;letter-spacing:-.035em
+}
+.cover p{font-size:21px;max-width:750px;color:#eee5e8;margin:0}
+.cover-meta{
+  position:absolute;left:56px;right:56px;bottom:42px;z-index:2;
+  display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.18);padding-top:19px;
+  font-size:13px;color:#dfd1d7
+}
+nav{
+  display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0
+}
+nav a{
+  text-decoration:none;color:var(--wine);background:#fff;border:1px solid var(--line);
+  padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700
+}
+.section{
+  margin-top:26px;background:rgba(255,253,249,.96);border:1px solid rgba(107,48,78,.08);
+  border-radius:28px;padding:38px;box-shadow:var(--shadow)
+}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px
+}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:var(--gold);font-weight:800}
+.section-no{font-family:Georgia,serif;font-size:58px;color:#e7d6dd;line-height:1}
+h2{margin:2px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:40px;font-weight:500;letter-spacing:-.02em}
+h3{margin:0 0 9px;font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:500}
+.lead{font-size:18px;color:#5c5358;max-width:900px}
+.grid{display:grid;gap:18px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.metric{
+  padding:24px;border:1px solid var(--line);border-radius:21px;background:#fbf8f4
+}
+.metric .label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.metric .value{font-family:Georgia,serif;font-size:43px;color:var(--wine);line-height:1.1;margin:9px 0}
+.metric .sub{font-size:13px;color:var(--muted)}
+.highlight{
+  margin-top:20px;padding:22px 24px;border-radius:18px;
+  background:linear-gradient(90deg,#f1e3e8,#faf5f7);
+  border-left:4px solid var(--wine);font-size:17px
+}
+.card{
+  border:1px solid var(--line);border-radius:21px;padding:25px;background:#fff
+}
+.card.accent{border-top:4px solid var(--wine)}
+.insight{display:grid;grid-template-columns:9px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.insight:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.small{font-size:13px;color:var(--muted)}
+.bar-row{margin:16px 0}
+.bar-label{display:flex;justify-content:space-between;gap:18px;margin-bottom:8px}
+.track{height:11px;background:#eee8e5;border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wine),var(--wine-2))}
+.quote{
+  background:#30252b;color:#fff;border-radius:23px;padding:28px 30px;
+  font-family:Georgia,serif;font-size:25px;line-height:1.45;margin:0
+}
+.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#f2e8ec;color:var(--wine);font-size:12px;font-weight:800}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--wine)}
+tr:last-child td{border-bottom:0}
+.tablewrap{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.platform{position:relative;padding-left:31px}
+.platform:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--wine)}
+.platform ul,.card ul{margin:10px 0 0 20px;padding:0}
+li{margin:7px 0;color:#5f565b}
+.foda{min-height:230px}
+.foda strong{color:var(--wine)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phase{padding:25px;border-radius:21px;border:1px solid var(--line);background:#fff}
+.phase .days{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800}
+.phase h3{margin-top:8px}
+.footer{
+  margin-top:26px;border-radius:27px;padding:36px 40px;color:#fff;
+  background:linear-gradient(120deg,#30242b,#6b304e);box-shadow:var(--shadow)
+}
+.footer p{margin:0;color:#eadde2}
+.footer h2{font-size:34px;margin-bottom:10px}
+.note{padding:17px 19px;border:1px solid #e3d1a8;background:#fff8e9;border-radius:16px;color:#655738}
+@media(max-width:960px){
+  .grid-4,.grid-3,.grid-2,.timeline{grid-template-columns:1fr}
+  .cover{padding:34px;min-height:720px}
+  .cover-meta{left:34px;right:34px}
+  .section{padding:28px}
+}
+@media print{
+  body{background:#fff}
+  .page{width:100%;margin:0}
+  nav{display:none}
+  .cover,.section,.footer{box-shadow:none}
+  .section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+  <div class="brandline"><span>Centro Harmony</span><span>Informe estratégico de redes sociales</span></div>
+  <div class="covercopy">
+    <div class="eyebrow">Julio 2026 · Diagnóstico y plan de crecimiento</div>
+    <h1>Presencia digital,<br>audiencia y estrategia</h1>
+    <p>Análisis ejecutivo del estado actual de las redes sociales, comportamiento de la comunidad y estrategia editorial para Instagram, Facebook, LinkedIn y TikTok.</p>
+  </div>
+  <div class="cover-meta">
+    <span>Periodo analizado: 1 al 30 de julio</span>
+    <span>Fuente: estadísticas internas de Meta</span>
+    <span>Documento preparado para presentación</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#resumen">Resumen</a><a href="#estado">Estado actual</a><a href="#audiencia">Audiencia</a>
+  <a href="#rendimiento">Rendimiento</a><a href="#foda">FODA</a><a href="#estrategia">Estrategia</a>
+  <a href="#calendario">Calendario</a><a href="#roadmap">Roadmap</a>
+</nav>
+
+<section class="section" id="resumen">
+  <div class="section-head"><div><div class="kicker">Visión general</div><h2>Resumen ejecutivo</h2></div><div class="section-no">01</div></div>
+  <p class="lead">Centro Harmony posee una comunidad consolidada, local y muy bien segmentada. El principal desafío no es comenzar desde cero, sino recuperar frecuencia, fortalecer el video corto y convertir el alcance en consultas y reservas medibles.</p>
+  <div class="grid grid-4" style="margin-top:24px">
+    <div class="metric"><div class="label">Visualizaciones</div><div class="value">5.313</div><div class="sub">Cantidad total de reproducciones o vistas del contenido.</div></div>
+    <div class="metric"><div class="label">Cuentas alcanzadas</div><div class="value">854</div><div class="sub">Personas únicas que vieron al menos un contenido.</div></div>
+    <div class="metric"><div class="label">Seguidores actuales</div><div class="value">5.202</div><div class="sub">Base total de comunidad disponible.</div></div>
+    <div class="metric"><div class="label">Nuevos seguidores</div><div class="value">+90</div><div class="sub">Crecimiento bruto registrado en el periodo.</div></div>
+  </div>
+  <div class="highlight"><strong>Resultado destacado:</strong> una publicación reciente alcanzó aproximadamente <strong>1.300 visualizaciones en menos de 24 horas</strong>. Esa sola pieza generó cerca del <strong>24% de todas las visualizaciones mensuales</strong>, demostrando una capacidad clara de reactivación orgánica.</div>
+</section>
+
+<section class="section" id="estado">
+  <div class="section-head"><div><div class="kicker">Diagnóstico</div><h2>Estado actual de la cuenta</h2></div><div class="section-no">02</div></div>
+  <div class="grid grid-2">
+    <div class="card accent">
+      <h3>Lo que está funcionando</h3>
+      <div class="insight"><span class="dot"></span><div><strong>Comunidad consolidada.</strong><br><span class="small">Más de 5.200 seguidores entregan una base suficiente para crecer sin depender exclusivamente de publicidad.</span></div></div>
+      <div class="insight"><span class="dot"></span><div><strong>Audiencia claramente definida.</strong><br><span class="small">El público principal son mujeres adultas, lo que permite crear mensajes precisos.</span></div></div>
+      <div class="insight"><span class="dot"></span><div><strong>Contenido educativo con respuesta.</strong><br><span class="small">Las publicaciones informativas concentran la mayor cantidad de visualizaciones.</span></div></div>
+      <div class="insight"><span class="dot"></span><div><strong>Fuerte componente local.</strong><br><span class="small">La concentración de usuarios en Chile favorece la captación de pacientes y actividades presenciales.</span></div></div>
+    </div>
+    <div class="card accent">
+      <h3>Lo que debe mejorar</h3>
+      <div class="insight"><span class="dot"></span><div><strong>Frecuencia limitada.</strong><br><span class="small">La falta de continuidad reduce el alcance acumulado y la recordación.</span></div></div>
+      <div class="insight"><span class="dot"></span><div><strong>Reels subutilizados.</strong><br><span class="small">El video corto todavía representa una proporción menor del consumo total.</span></div></div>
+      <div class="insight"><span class="dot"></span><div><strong>Interacciones bajas.</strong><br><span class="small">Se necesitan preguntas, llamados a guardar, compartir y escribir por mensaje.</span></div></div>
+      <div class="insight"><span class="dot"></span><div><strong>Publicidad sin aprovechar.</strong><br><span class="small">El método de pago debe solucionarse antes de reactivar campañas.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="audiencia">
+  <div class="section-head"><div><div class="kicker">Usuarios</div><h2>Análisis de audiencia</h2></div><div class="section-no">03</div></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Distribución por sexo</h3>
+      <div class="bar-row"><div class="bar-label"><span>Mujeres</span><strong>92,6%</strong></div><div class="track"><div class="fill" style="width:92.6%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Hombres</span><strong>7,4%</strong></div><div class="track"><div class="fill" style="width:7.4%"></div></div></div>
+      <p class="small">La comunicación debe priorizar necesidades, motivaciones y preocupaciones femeninas, manteniendo siempre un enfoque inclusivo.</p>
+    </div>
+    <div class="card">
+      <h3>Distribución geográfica</h3>
+      <div class="bar-row"><div class="bar-label"><span>Chile</span><strong>98,3%</strong></div><div class="track"><div class="fill" style="width:98.3%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>España</span><strong>0,3%</strong></div><div class="track"><div class="fill" style="width:.3%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Argentina</span><strong>0,2%</strong></div><div class="track"><div class="fill" style="width:.2%"></div></div></div>
+      <p class="small">La estrategia debe utilizar lenguaje, horarios y campañas geolocalizadas para Chile y, cuando corresponda, para la ciudad o comuna específica del centro.</p>
+    </div>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>Rango etario</h3>
+      <div class="bar-row"><div class="bar-label"><span>25–34 años</span><strong>31,4%</strong></div><div class="track"><div class="fill" style="width:31.4%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>35–44 años</span><strong>48,7%</strong></div><div class="track"><div class="fill" style="width:48.7%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>45–54 años</span><strong>14,5%</strong></div><div class="track"><div class="fill" style="width:14.5%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Otros rangos</span><strong>5,4%</strong></div><div class="track"><div class="fill" style="width:5.4%"></div></div></div>
+    </div>
+    <div>
+      <blockquote class="quote">“La audiencia principal está compuesta por mujeres de 25 a 54 años, especialmente entre 35 y 44 años.”</blockquote>
+      <div class="card" style="margin-top:18px">
+        <span class="badge">Buyer persona principal</span>
+        <h3 style="margin-top:14px">Carolina, 38 años</h3>
+        <p class="small">Profesional, con poco tiempo disponible, interesada en bienestar y soluciones confiables. Investiga antes de decidir, valora testimonios y prefiere mensajes claros, humanos y respaldados por profesionales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><div class="kicker">Conexión</div><h2>Comportamiento y horarios</h2></div><div class="section-no">04</div></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Mayor actividad de seguidores</h3>
+      <p class="lead"><strong>18:00 a 21:00 horas</strong>, especialmente lunes, jueves y viernes.</p>
+      <div class="bar-row"><div class="bar-label"><span>09:00</span><span>Actividad alta</span></div><div class="track"><div class="fill" style="width:68%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>12:00–15:00</span><span>Actividad alta</span></div><div class="track"><div class="fill" style="width:78%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>18:00–21:00</span><span>Actividad máxima</span></div><div class="track"><div class="fill" style="width:96%"></div></div></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Formato</th><th>Horario sugerido</th></tr>
+        <tr><td>Feed Instagram</td><td>18:30–20:30</td></tr>
+        <tr><td>Reels / TikTok</td><td>19:00–21:00</td></tr>
+        <tr><td>Historias</td><td>09:00 · 13:00 · 19:00</td></tr>
+        <tr><td>LinkedIn</td><td>08:30–10:30</td></tr>
+        <tr><td>Facebook</td><td>18:00–20:00</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rendimiento">
+  <div class="section-head"><div><div class="kicker">Contenido</div><h2>Rendimiento y significado de los datos</h2></div><div class="section-no">05</div></div>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Indicador</th><th>Resultado</th><th>Qué significa</th></tr>
+      <tr><td>Visualizaciones totales</td><td><strong>5.313</strong></td><td>Cantidad total de veces que el contenido fue mostrado o reproducido. Una misma persona puede generar más de una visualización.</td></tr>
+      <tr><td>Cuentas alcanzadas</td><td><strong>854</strong></td><td>Número estimado de personas únicas que vieron al menos una publicación, historia o reel.</td></tr>
+      <tr><td>Interacciones</td><td><strong>28</strong></td><td>Acciones realizadas por la audiencia, como “Me gusta”, comentarios, compartidos, guardados o respuestas.</td></tr>
+      <tr><td>Seguidores netos</td><td><strong>+49</strong></td><td>Crecimiento real luego de restar las personas que dejaron de seguir la cuenta.</td></tr>
+    </table>
+  </div>
+
+  <h3 style="margin-top:28px">Visualizaciones por formato</h3>
+  <div class="grid grid-3">
+    <div class="metric"><div class="label">Publicaciones</div><div class="value">2.900</div><div class="sub"><strong>Visualizaciones</strong> obtenidas por imágenes y carruseles. Representan aproximadamente el 54,6% del total.</div></div>
+    <div class="metric"><div class="label">Historias</div><div class="value">1.500</div><div class="sub"><strong>Visualizaciones</strong> acumuladas en historias. Equivalen aproximadamente al 28,2% del total.</div></div>
+    <div class="metric"><div class="label">Reels</div><div class="value">844</div><div class="sub"><strong>Visualizaciones</strong> de videos cortos. Representan aproximadamente el 15,9% del total.</div></div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top:18px">
+    <div class="card accent">
+      <h3>Publicaciones</h3>
+      <p class="small">Actualmente son el formato que más visualizaciones aporta. Esto indica que la audiencia responde bien a carruseles educativos, información útil y piezas gráficas claras.</p>
+      <strong>Acción:</strong> mantener al menos un carrusel educativo por semana.
+    </div>
+    <div class="card accent">
+      <h3>Historias</h3>
+      <p class="small">Su función principal es mantener presencia cotidiana, reforzar confianza y generar contacto directo mediante respuestas, encuestas y mensajes.</p>
+      <strong>Acción:</strong> publicar historias de lunes a sábado.
+    </div>
+    <div class="card accent">
+      <h3>Reels</h3>
+      <p class="small">Aunque hoy aportan menos visualizaciones, constituyen la mayor oportunidad de descubrimiento porque pueden llegar a personas que todavía no siguen la cuenta.</p>
+      <strong>Acción:</strong> producir entre 2 y 3 reels semanales.
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong>Importante:</strong> los números 2.900, 1.500 y 844 corresponden a <strong>visualizaciones</strong>, no a “Me gusta”. Las interacciones —como likes, comentarios, guardados o compartidos— se registran en una métrica diferente.
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><div class="kicker">Caso destacado</div><h2>Publicación con 1.300 visualizaciones</h2></div><div class="section-no">06</div></div>
+  <div class="grid grid-2">
+    <div class="metric"><div class="label">Visualizaciones</div><div class="value">1.300+</div><div class="sub">Alcanzadas en menos de 24 horas.</div></div>
+    <div class="metric"><div class="label">Peso sobre el mes</div><div class="value">≈24%</div><div class="sub">Proporción aproximada de todas las visualizaciones mensuales.</div></div>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>Por qué pudo funcionar</h3>
+      <ul>
+        <li>Comunica una oportunidad concreta y fácil de entender.</li>
+        <li>El mensaje genera urgencia o interés inmediato.</li>
+        <li>El diseño probablemente facilita una lectura rápida.</li>
+        <li>Se publicó en un momento de alta conexión de la audiencia.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qué conviene repetir</h3>
+      <ul>
+        <li>Mensajes claros y centrados en una sola idea.</li>
+        <li>Beneficio visible desde la primera línea.</li>
+        <li>Llamado a la acción directo.</li>
+        <li>Variaciones de este formato para otros servicios y fechas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="foda">
+  <div class="section-head"><div><div class="kicker">Diagnóstico estratégico</div><h2>Matriz FODA</h2></div><div class="section-no">07</div></div>
+  <div class="grid grid-2">
+    <div class="card foda"><h3>Fortalezas</h3><ul><li>Comunidad superior a 5.200 seguidores.</li><li>Audiencia local y bien segmentada.</li><li>Contenido educativo con capacidad de respuesta.</li><li>Marca asociada a bienestar y confianza.</li></ul></div>
+    <div class="card foda"><h3>Oportunidades</h3><ul><li>Crecimiento mediante reels y TikTok.</li><li>Campañas geolocalizadas.</li><li>Testimonios, alianzas y contenido profesional.</li><li>Conversión mediante WhatsApp y agenda.</li></ul></div>
+    <div class="card foda"><h3>Debilidades</h3><ul><li>Baja frecuencia de publicación.</li><li>Pocas interacciones comparadas con el tamaño de la comunidad.</li><li>Ausencia de un sistema de medición de consultas.</li><li>Uso limitado de video corto.</li></ul></div>
+    <div class="card foda"><h3>Amenazas</h3><ul><li>Competidores con mayor frecuencia y video.</li><li>Dependencia del alcance orgánico.</li><li>Saturación de mensajes de bienestar.</li><li>Pérdida de interés si la comunicación es demasiado comercial.</li></ul></div>
+  </div>
+</section>
+
+<section class="section" id="estrategia">
+  <div class="section-head"><div><div class="kicker">Plan multicanal</div><h2>Estrategia por plataforma</h2></div><div class="section-no">08</div></div>
+  <div class="grid grid-2">
+    <div class="card platform"><span class="badge">Instagram</span><h3 style="margin-top:13px">Comunidad y conversión</h3><p class="small"><strong>Objetivo:</strong> fortalecer confianza, aumentar alcance y generar mensajes.</p><ul><li>3 publicaciones por semana.</li><li>1 carrusel educativo, 1 reel y 1 contenido de confianza o servicio.</li><li>Historias de lunes a sábado.</li><li>KPI: alcance, guardados, compartidos, mensajes y clics.</li></ul></div>
+    <div class="card platform"><span class="badge">Facebook</span><h3 style="margin-top:13px">Alcance local y audiencia adulta</h3><p class="small"><strong>Objetivo:</strong> mantener presencia, informar y captar consultas locales.</p><ul><li>3 publicaciones semanales.</li><li>Testimonios, fechas, servicios, talleres y contenido comunitario.</li><li>Textos más explicativos y CTA a WhatsApp.</li><li>KPI: alcance local, clics, comentarios y mensajes.</li></ul></div>
+    <div class="card platform"><span class="badge">LinkedIn</span><h3 style="margin-top:13px">Autoridad y reputación</h3><p class="small"><strong>Objetivo:</strong> posicionar al centro y a sus profesionales como referentes.</p><ul><li>2 publicaciones semanales.</li><li>Metodología, experiencia, alianzas, charlas y datos del sector.</li><li>Tono institucional y profesional.</li><li>KPI: impresiones, visitas al perfil, contactos y alianzas.</li></ul></div>
+    <div class="card platform"><span class="badge">TikTok</span><h3 style="margin-top:13px">Descubrimiento y expansión</h3><p class="small"><strong>Objetivo:</strong> llegar a nuevas personas mediante contenido útil y humano.</p><ul><li>3 videos semanales.</li><li>“3 señales”, “mito o realidad”, preguntas frecuentes y errores comunes.</li><li>Gancho durante los primeros dos segundos.</li><li>KPI: reproducciones, retención, compartidos y visitas al perfil.</li></ul></div>
+  </div>
+</section>
+
+<section class="section" id="calendario">
+  <div class="section-head"><div><div class="kicker">Plan editorial</div><h2>Calendario mensual de publicaciones</h2></div><div class="section-no">09</div></div>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Semana</th><th>Instagram / Facebook</th><th>LinkedIn</th><th>TikTok</th></tr>
+      <tr><td><strong>Semana 1</strong></td><td>Carrusel educativo · Reel “3 señales” · Historias del equipo</td><td>Presentación del enfoque profesional</td><td>“3 señales que no deberías ignorar”</td></tr>
+      <tr><td><strong>Semana 2</strong></td><td>Testimonio · Reel FAQ · Publicación de servicio</td><td>Bienestar y prevención</td><td>“Mito o realidad”</td></tr>
+      <tr><td><strong>Semana 3</strong></td><td>Carrusel paso a paso · Detrás de cámaras · Agenda</td><td>Caso de impacto o metodología</td><td>“Qué ocurre en una primera atención”</td></tr>
+      <tr><td><strong>Semana 4</strong></td><td>Resumen del mes · Reel consejo · Historia humana</td><td>Alianza, charla o reflexión</td><td>Pregunta frecuente en 30 segundos</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="section-head"><div><div class="kicker">Implementación</div><h2>Roadmap de 90 días</h2></div><div class="section-no">10</div></div>
+  <div class="timeline">
+    <div class="phase"><div class="days">Días 1–30</div><h3>Orden y reactivación</h3><ul><li>Optimizar perfiles y enlaces.</li><li>Establecer frecuencia.</li><li>Crear banco de contenido.</li><li>Medir mensajes y consultas.</li></ul></div>
+    <div class="phase"><div class="days">Días 31–60</div><h3>Crecimiento</h3><ul><li>Aumentar reels y TikTok.</li><li>Incorporar testimonios.</li><li>Probar colaboraciones.</li><li>Reactivar campañas locales.</li></ul></div>
+    <div class="phase"><div class="days">Días 61–90</div><h3>Optimización</h3><ul><li>Duplicar temas exitosos.</li><li>Reducir formatos débiles.</li><li>Optimizar campañas.</li><li>Relacionar contenido con reservas.</li></ul></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><div class="kicker">Objetivos</div><h2>Metas sugeridas para 30 días</h2></div><div class="section-no">11</div></div>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Indicador</th><th>Meta sugerida</th><th>Cómo alcanzarla</th></tr>
+      <tr><td>Visualizaciones</td><td>8.000–12.000</td><td>Mayor frecuencia, reels y distribución cruzada.</td></tr>
+      <tr><td>Cuentas alcanzadas</td><td>1.500–2.500</td><td>Contenido vertical, colaboraciones y campañas locales.</td></tr>
+      <tr><td>Nuevos seguidores</td><td>100–180</td><td>Series educativas y llamados a seguir.</td></tr>
+      <tr><td>Interacciones</td><td>80–150</td><td>Preguntas, encuestas, guardados y compartidos.</td></tr>
+      <tr><td>Consultas y reservas</td><td>Comenzar línea base</td><td>Registrar WhatsApp, mensajes y conversiones.</td></tr>
+    </table>
+  </div>
+  <p class="small">Estas metas son orientativas y deben revisarse después de contar con 60 a 90 días de datos comparables.</p>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><div class="kicker">Siguiente paso</div><h2>Acciones inmediatas</h2></div><div class="section-no">12</div></div>
+  <div class="grid grid-2">
+    <div class="card"><h3>Optimización digital</h3><ul><li>Corregir método de pago de Meta Ads.</li><li>Actualizar biografía, horarios, dirección y servicios.</li><li>Crear destacados: Servicios, Equipo, Testimonios, Preguntas y Contacto.</li><li>Implementar enlaces medibles hacia WhatsApp.</li></ul></div>
+    <div class="card"><h3>Producción de contenido</h3><ul><li>Grabar entre 12 y 16 videos cortos mensuales.</li><li>Crear banco de fotografías del centro y equipo.</li><li>Preparar 10 preguntas frecuentes.</li><li>Solicitar testimonios con autorización.</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:18px"><strong>Nota metodológica:</strong> el análisis se basa en capturas de estadísticas correspondientes a 30 días. Para medir impacto comercial será necesario incorporar clics, mensajes, consultas, reservas y resultados individuales de cada publicación.</div>
+</section>
+
+<footer class="footer">
+  <h2>Conclusión general</h2>
+  <p>Centro Harmony posee una audiencia relevante, local y claramente segmentada. La prioridad es profesionalizar la frecuencia, ampliar el uso de video corto, fortalecer la confianza y convertir el alcance en consultas medibles. El resultado reciente de 1.300 visualizaciones en menos de 24 horas confirma que existe una oportunidad real de crecimiento inmediato.</p>
+</footer>
+</div>
+</body>
+</html>
